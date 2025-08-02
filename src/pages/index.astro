@@ -1,0 +1,542 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import inicio from './inicio.astro';
+---
+
+<Layout>
+  <div class="background-video-container">
+    <video autoplay loop muted playsinline class="background-video">
+      <source src="/src/assets/The_Cygnus.mp4" type="video/mp4" />
+      Tu navegador no soporta el video.
+    </video>
+    <div class="background-overlay"></div>
+  </div>
+  <Navbar />
+  <main>
+    <h1 class="retro-title" data-text="BIENVENIDO A">
+      BIENVENIDO A
+      <span class="groovy-text" data-text="THE CYGNUS">THE CYGNUS</span>
+      <span class="groovy-text" data-text="SHOW...">SHOW...</span>
+    </h1>
+    <div class="holo-caja-wrapper" id="holoCajaWrapper">
+      <div class="intro-box holo-box" id="introBox">
+        Imagina esto: Eres un simple humano en un día normal, y de repente ¡¡BOOM!! eres abducido por unos aliens bien raros, los cuales te llevan directamente a Cygnus, una constelación tan lejana que ni el mejor GPS reconoce. Ahí te sueltan en una mega ciudad espacial la cual cuenta con una especie de reality show extraterrestre... y adivina que, tu eres la "estrella" invitada, te guste o no.
+        <button class="down-arrow-btn" id="showRulesBtn" aria-label="Desplazar hacia abajo">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" stroke="#ffd058" stroke-width="2" fill="rgba(255, 208, 88, 0.08)"/>
+            <path d="M12 16L18 22L24 16" stroke="#ffd058" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="rules-box holo-box" id="rulesBox">
+        Las reglas, son muy salvajes: Para poder sobrevivir deberás de abrirte paso entre los diferentes niveles temáticos, cada uno mas difícil y violento que el anterior, enfrentándote a antiguos concursantes convertidos ahora en los enemigos. Con cada etapa, sube la dificultad con enemigos mas violentos y poderosos. Solo al derrotar al jefe final podremos obtener el... ¿Premio Mayor?, JAJAJA
+        <button class="continue-btn" id="continueBtn">continuar</button>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Boogaloo&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    perspective: 1000px;
+  }
+
+  .retro-title {
+    font-family: 'Boogaloo', cursive;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    text-align: center;
+    position: relative;
+    letter-spacing: 2px;
+    color: #f9da3e;
+    animation: spaceFloat 8s ease-in-out infinite;
+    filter: url('#liquid');
+    text-shadow: 2px 2px 0px rgba(66, 54, 5, 0.3),
+                 0 0 10px rgba(255, 0, 0, 0.5),
+                 0 0 20px rgba(255, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-style: preserve-3d;
+  }
+
+  .groovy-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    color: #ffd058;
+    display: block;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    position: relative;
+    animation: spaceGlitch 4s ease-in-out infinite alternate;
+    text-shadow: 3px 3px 0px rgba(66, 5, 6, 0.5),
+                 0 0 15px rgb(255, 208, 78);
+  }
+
+  .groovy-text:first-of-type {
+    animation-delay: 0.5s;
+  }
+
+  .groovy-text:last-of-type {
+    animation-delay: 1s;
+  }
+
+  /* Capa base de textura líquida */
+  .retro-title::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+      rgba(139, 0, 0, 0.8),
+      rgba(255, 203, 71, 0.8),
+      rgba(139, 0, 0, 0.8)
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    mix-blend-mode: multiply;
+    animation: liquidTexture 4s ease infinite;
+    z-index: 1;
+  }
+
+  .groovy-text::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+      rgba(139, 0, 0, 0.8),
+      rgba(66, 5, 6, 0.8),
+      rgba(139, 0, 0, 0.8)
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    mix-blend-mode: multiply;
+    animation: liquidTexture 4s ease infinite;
+    z-index: 1;
+  }
+
+  /* Animación espacial flotante */
+  @keyframes spaceFloat {
+    0%, 100% {
+      transform: translateY(0) translateZ(0) rotateX(0deg) rotateY(0deg);
+      filter: url('#liquid') brightness(1) contrast(1.2);
+    }
+    25% {
+      transform: translateY(-10px) translateZ(20px) rotateX(2deg) rotateY(-2deg);
+      filter: url('#liquid') brightness(1.3) contrast(1.1);
+    }
+    50% {
+      transform: translateY(5px) translateZ(-10px) rotateX(-1deg) rotateY(3deg);
+      filter: url('#liquid') brightness(1.1) contrast(1.3);
+    }
+    75% {
+      transform: translateY(-5px) translateZ(15px) rotateX(1deg) rotateY(-1deg);
+      filter: url('#liquid') brightness(0.9) contrast(1.4);
+    }
+  }
+
+  /* Animación de glitch espacial */
+  @keyframes spaceGlitch {
+    0% {
+      transform: translate(0) skew(0deg) scale(1);
+      opacity: 1;
+    }
+    2% {
+      transform: translate(-3px, 2px) skew(2deg) scale(1.02);
+      opacity: 0.8;
+    }
+    4% {
+      transform: translate(3px, -2px) skew(-2deg) scale(0.98);
+      opacity: 1;
+    }
+    6% {
+      transform: translate(0) skew(0deg) scale(1);
+      opacity: 1;
+    }
+    20% {
+      transform: translate(0) skew(0deg) scale(1);
+      opacity: 1;
+    }
+    22% {
+      transform: translate(5px, 1px) skew(3deg) scale(1.03);
+      opacity: 0.9;
+    }
+    24% {
+      transform: translate(-5px, -1px) skew(-3deg) scale(0.97);
+      opacity: 1;
+    }
+    26% {
+      transform: translate(0) skew(0deg) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(0) skew(0deg) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes liquidTexture {
+    0% {
+      background-position: 0% 0%;
+      opacity: 0.8;
+    }
+    50% {
+      background-position: 100% 100%;
+      opacity: 1;
+    }
+    100% {
+      background-position: 0% 0%;
+      opacity: 0.8;
+    }
+  }
+  
+  .retro-title::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(180deg,
+      rgba(66, 5, 6, 0.4),
+      rgba(139, 0, 0, 0.6)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    z-index: -1;
+    animation: glitchEffect 3s infinite linear alternate-reverse;
+    font-family: 'Boogaloo', cursive;
+  }
+  
+  /* Efecto de sangre goteando */
+  .retro-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 120%;
+    color: rgba(139, 0, 0, 0.7);
+    filter: url('#drip');
+    transform: translateY(10px);
+    clip-path: polygon(
+      0% 85%, 5% 100%, 10% 85%, 15% 100%, 20% 90%, 25% 100%,
+      30% 85%, 35% 95%, 40% 85%, 45% 100%, 50% 90%, 55% 100%,
+      60% 85%, 65% 95%, 70% 85%, 75% 100%, 80% 90%, 85% 100%,
+      90% 85%, 95% 100%, 100% 85%, 100% 100%, 0% 100%
+    );
+    animation: dripping 3s ease-in-out infinite;
+    font-family: 'Boogaloo', cursive;
+  }
+  
+  @keyframes dripping {
+    0%, 100% {
+      transform: translateY(10px) scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translateY(15px) scale(1.02);
+      opacity: 0.8;
+    }
+  }
+  
+  @keyframes glitchEffect {
+    0% {
+      clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+      transform: translate(-2px);
+    }
+    20% {
+      clip-path: polygon(0 15%, 100% 15%, 100% 60%, 0 60%);
+      transform: translate(2px);
+    }
+    40% {
+      clip-path: polygon(0 45%, 100% 45%, 100% 90%, 0 90%);
+      transform: translate(-1px);
+    }
+    60% {
+      clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+      transform: translate(1px);
+    }
+    80% {
+      clip-path: polygon(0 75%, 100% 75%, 100% 100%, 0 100%);
+      transform: translate(-1px);
+    }
+    100% {
+      clip-path: polygon(0 85%, 100% 85%, 100% 100%, 0 100%);
+      transform: translate(1px);
+    }
+  }
+
+  /* Fondo de video y superposición */
+  .background-video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -2;
+  }
+  .background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100vw;
+    min-height: 100vh;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+  }
+  .background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .animated-title {
+    animation: pressureColor 2.2s cubic-bezier(0.390, 0.575, 0.565, 1.000) infinite;
+    display: inline-block;
+    will-change: transform, color;
+    color: #f9da3e;
+  }
+
+  @keyframes pressureColor {
+    0% {
+      transform: scale(1);
+      color: #f9da3e;
+      text-shadow: 0 0 10px #ffd058, 0 0 20px #fffbe0;
+    }
+    20% {
+      transform: scale(1.15);
+      color: #ffd058;
+      text-shadow: 0 0 20px #ffd058, 0 0 40px #fffbe0;
+    }
+    40% {
+      transform: scale(0.9);
+      color: #fffbe0;
+      text-shadow: 0 0 10px #ffd058, 0 0 20px #fffbe0;
+    }
+    60% {
+      transform: scale(1.1);
+      color: #ffd058;
+      text-shadow: 0 0 20px #ffd058, 0 0 40px #fffbe0;
+    }
+    100% {
+      transform: scale(1);
+      color: #f9da3e;
+      text-shadow: 0 0 10px #ffd058, 0 0 20px #fffbe0;
+    }
+  }
+
+  .holo-caja-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    margin-top: -1.2rem;
+    z-index: 20;
+    position: relative;
+  }
+  .holo-box {
+    position: relative;
+    width: 370px;
+    max-width: 90vw;
+    min-height: 120px;
+    margin: 1.2rem auto 0 auto;
+    background: linear-gradient(135deg, rgba(40,255,255,0.18) 0%, rgba(0,255,255,0.12) 100%), rgba(20, 20, 30, 0.82);
+    border: 2.5px solid #C6953F;
+    border-radius: 1.2rem;
+    color: #eaffff;
+    overflow: hidden;
+    transition: box-shadow 0.3s, border-color 0.3s;
+    animation: holoFloat 3.5s ease-in-out infinite;
+    backdrop-filter: blur(2.5px) brightness(1.12) saturate(1.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    padding: 1.1rem 1rem 1.3rem 1rem;
+    font-family: 'Press Start 2P', monospace;
+    line-height: 1.7;
+  }
+  .holo-box::before {
+    display: none;
+  }
+  .holo-box > * {
+    position: relative;
+    z-index: 2;
+  }
+  @keyframes holoFloat {
+    0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 32px 6px rgba(0,255,255,0.18), 0 0 80px 0 rgba(0,255,255,0.10), 0 2px 32px 0 rgba(0,0,0,0.18); }
+    50% { transform: translateY(-10px) scale(1.01); box-shadow: 0 0 48px 12px rgba(0,255,255,0.22), 0 0 120px 0 rgba(0,255,255,0.13), 0 8px 48px 0 rgba(0,0,0,0.22); }
+  }
+
+  .down-arrow-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2rem auto 0 auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.2s;
+    border-radius: 50%;
+    box-shadow: 0 2px 12px 0 rgba(255, 208, 88, 0.12);
+    padding: 0.3rem;
+    animation: arrowBounce 1.6s infinite;
+  }
+  .down-arrow-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 4px 24px 0 rgba(255, 208, 88, 0.22);
+    background: rgba(255, 208, 88, 0.08);
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+
+  .rules-box {
+    display: none;
+    opacity: 0;
+    transform: translateY(60px) scale(0.98);
+    transition: opacity 0.7s cubic-bezier(0.39, 0.58, 0.57, 1), transform 0.7s cubic-bezier(0.39, 0.58, 0.57, 1);
+    z-index: 30;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    line-height: 1.7;
+    padding: 0.7rem 0.6rem 0.9rem 0.6rem;
+  }
+  .rules-box.enter,
+  .rules-box.enter-active,
+  .rules-box.visible {
+    display: flex;
+    z-index: 30;
+  }
+  .rules-box.enter {
+    opacity: 0;
+    transform: translateY(60px) scale(0.98);
+  }
+  .rules-box.enter-active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.7s cubic-bezier(0.39, 0.58, 0.57, 1), transform 0.7s cubic-bezier(0.39, 0.58, 0.57, 1);
+  }
+  .rules-box.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .intro-box.hide {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.98);
+    transition: opacity 0.7s cubic-bezier(0.39, 0.58, 0.57, 1), transform 0.7s cubic-bezier(0.39, 0.58, 0.57, 1);
+    pointer-events: none;
+  }
+
+  .continue-btn {
+    margin: 1.2rem auto 0 auto;
+    display: block;
+    padding: 0.4rem 1.2rem;
+    background: #C6953F;
+    color: #fffbe0;
+    border: none;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 12px 0 rgba(198,149,63,0.13);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+  }
+  .continue-btn:hover {
+    background: #b07d2c;
+    color: #fff;
+    transform: scale(1.04);
+  }
+</style>
+
+<svg style="position: absolute; width: 0; height: 0;">
+  <defs>
+    <filter id="liquid">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.05" numOctaves="3" result="turbulence">
+        <animate attributeName="baseFrequency" values="0.02 0.05;0.04 0.08;0.02 0.05" dur="7s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="5" />
+      <feGaussianBlur stdDeviation="0.5" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="gooey" />
+      <feComposite in="SourceGraphic" in2="gooey" operator="atop" />
+    </filter>
+    <filter id="drip">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 9 -4" />
+      <feOffset dx="0" dy="0" result="offsetblur"/>
+      <feBlend in="SourceGraphic" in2="offsetblur" mode="normal"/>
+    </filter>
+  </defs>
+</svg>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const showRulesBtn = document.getElementById('showRulesBtn');
+    const introBox = document.getElementById('introBox');
+    const rulesBox = document.getElementById('rulesBox');
+    const continueBtn = document.getElementById('continueBtn');
+    if (showRulesBtn && introBox && rulesBox) {
+      showRulesBtn.addEventListener('click', () => {
+        introBox.classList.add('hide');
+        setTimeout(() => {
+          introBox.style.display = 'none';
+          rulesBox.classList.add('enter');
+          rulesBox.style.display = 'flex';
+          setTimeout(() => {
+            rulesBox.classList.add('enter-active');
+          }, 10);
+          setTimeout(() => {
+            rulesBox.classList.remove('enter', 'enter-active');
+            rulesBox.classList.add('visible');
+            rulesBox.style.display = 'flex';
+          }, 700);
+        }, 700);
+      });
+    }
+    if (continueBtn) {
+      continueBtn.addEventListener('click', () => {
+        window.location.href = '/inicio';
+      });
+    }
+  });
+</script>
+
+

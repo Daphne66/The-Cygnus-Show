@@ -1,0 +1,548 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<Layout>
+  <div class="background-video-container">
+    <video autoplay loop muted playsinline class="background-video">
+      <source src="/src/assets/The_Cygnus.mp4" type="video/mp4" />
+      Tu navegador no soporta el video.
+    </video>
+    <div class="background-overlay"></div>
+  </div>
+  <Navbar />
+  <main>
+    <div class="inicio-main-grid">
+      <div class="inicio-column">
+        <h1 class="proximamente-title">Próximamente...</h1>
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <!-- Caja 1: original -->
+            <div class="carousel-card active">
+              <h1 class="inicio-title">Bienvenido a Cygnus. No pediste estar aquí, pero igual vas a jugar.</h1>
+              <p class="retro-parrafo">Eras un humano cualquiera, teniendo un día perfectamente normal. Pero claro, eso era demasiado aburrido para el universo. De la nada, te abducen unos alienígenas con más tentáculos que sentido común y te llevan a Cygnus, una constelación tan remota que ni la NASA se molesta en buscarla.</p>
+            </div>
+            <!-- Caja 2: ejemplo -->
+            <div class="carousel-card">
+              <h1 class="inicio-title">¡Prepárate para el reto!</h1>
+              <p class="retro-parrafo">Enfrentarás desafíos cósmicos, acertijos alienígenas y pruebas de ingenio. ¿Estás listo para sobrevivir en el show más extraño del universo?</p>
+            </div>
+            <!-- Caja 3: ejemplo -->
+            <div class="carousel-card">
+              <h1 class="inicio-title">Las reglas son simples:</h1>
+              <p class="retro-parrafo">
+                <li class="retro-parrafo">Sobrevive.</li>
+                <li class="retro-parrafo">Pasa niveles temáticos cada vez más ridículos y peligrosos.</li>
+                <li class="retro-parrafo">Enfréntate a antiguos jugadores que no tuvieron tu "suerte".</li>
+                <li class="retro-parrafo">Lucha. Repite. No mueras (muy seguido).</li>
+              </p>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none"><path d="M14 6l-6 6 6 6" stroke="#ffd058" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
+            <button class="carousel-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#ffd058" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Nueva sección: Proceso de creación -->
+    <div class="proceso-seccion">
+      <h2 class="proceso-titulo">Proceso de creación</h2>
+      
+      <!-- Sección Enemigos -->
+      <div class="seccion-contenido">
+        <h3 class="subtitulo">Enemigos</h3>
+        <div class="par-cuadros">
+          <div class="cuadro-imagen">
+            <video src="/video_enemigo1.mp4" autoplay loop muted playsinline style="width:100%;border-radius:1.2rem;"></video>
+          </div>
+          <div class="cuadro-texto">
+            <p>Descripción del primer enemigo y sus características principales.</p>
+          </div>
+        </div>
+        <div class="par-cuadros reverse">
+          <div class="cuadro-imagen">
+            <video src="/video_enemigo_3.mp4" autoplay loop muted playsinline style="width:100%;border-radius:1.2rem;"></video>
+          </div>
+          <div class="cuadro-texto">
+            <p>Descripción del segundo enemigo y sus habilidades especiales.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Sección Armas -->
+      <div class="seccion-contenido">
+        <h3 class="subtitulo">Armas</h3>
+        <div class="par-cuadros">
+          <div class="cuadro-imagen">
+            <video src="/video_arma1.mp4" autoplay loop muted playsinline style="width:100%;border-radius:1.2rem;"></video>
+          </div>
+          <div class="cuadro-texto">
+            <p>Descripción de la primera arma y sus capacidades de combate.</p>
+          </div>
+        </div>
+        <div class="par-cuadros reverse">
+          <div class="cuadro-imagen">
+            <video src="/video_arma1_2.mp4" autoplay loop muted playsinline style="width:100%;border-radius:1.2rem;"></video>
+          </div>
+          <div class="cuadro-texto">
+            <p>Descripción de la segunda arma y sus efectos especiales.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Sección Tú y tu entorno -->
+      <div class="seccion-contenido">
+        <h3 class="subtitulo">Tú y tu entorno</h3>
+        <div class="par-cuadros">
+          <div class="cuadro-imagen">
+            <video src="/video_personaje_principal.mp4" autoplay loop muted playsinline style="width:100%;border-radius:1.2rem;"></video>
+          </div>
+          <div class="cuadro-texto">
+            <p>Descripción del personaje principal y sus habilidades.</p>
+          </div>
+        </div>
+        <div class="par-cuadros reverse">
+          <div class="cuadro-imagen">
+            <video src="/video_personaje_principal_2.mp4" autoplay loop muted playsinline style="width:100%;border-radius:1.2rem;"></video>
+          </div>
+          <div class="cuadro-texto">
+            <p>Descripción del entorno y los escenarios del juego.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Flecha hacia abajo -->
+    <div class="flecha-container">
+      <button class="flecha-btn" id="flechaBtn" aria-label="Ir a contador regresivo">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" stroke="#ffd058" stroke-width="2" fill="rgba(255, 208, 88, 0.08)"/>
+          <path d="M16 20L24 28L32 20" stroke="#ffd058" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  if (typeof window !== 'undefined') {
+    if (!document.referrer || !document.referrer.endsWith('/')) {
+      window.location.href = '/';
+    }
+    // Carrusel JS
+    const track = document.querySelector('.carousel-track') as HTMLElement;
+    const cards = document.querySelectorAll('.carousel-card');
+    const prevBtn = document.querySelector('.carousel-btn.prev') as HTMLButtonElement;
+    const nextBtn = document.querySelector('.carousel-btn.next') as HTMLButtonElement;
+    let current = 0;
+
+    function showCard(idx: number) {
+      if (track) {
+        track.style.transform = `translateX(-${idx * 100}%)`;
+      }
+      cards.forEach((card, i) => card.classList.toggle('active', i === idx));
+      current = idx;
+      // Mostrar/ocultar flechas
+      if (prevBtn) prevBtn.classList.toggle('hidden', current === 0);
+      if (nextBtn) nextBtn.classList.toggle('hidden', current === cards.length - 1);
+    }
+
+    function nextCard() {
+      showCard((current + 1) % cards.length);
+    }
+    function prevCard() {
+      showCard((current - 1 + cards.length) % cards.length);
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (current < cards.length - 1) nextCard();
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (current > 0) prevCard();
+      });
+    }
+
+    showCard(0);
+  }
+ 
+  // Flecha hacia abajo
+  const flechaBtn = document.getElementById('flechaBtn');
+  if (flechaBtn) {
+    flechaBtn.addEventListener('click', () => {
+      window.location.href = '/contador';
+    });
+  }
+</script>
+
+<style>
+  @font-face {
+    font-family: 'Zschusch';
+    src: url('/tipografía/Zschusch.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'StarTrekFuture';
+    src: url('/tipografía/Star Trek_future.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  .inicio-main-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 2.5rem;
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 900px) {
+    .inicio-main-grid {
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .inicio-image-box, .inicio-content-box {
+      width: 100%;
+      max-width: 500px;
+    }
+  }
+  .inicio-content-box {
+    background: linear-gradient(135deg, rgba(40,255,255,0.18) 0%, rgba(0,255,255,0.12) 100%), rgba(20, 20, 30, 0.82);
+    border-radius: 1.2rem;
+    padding: 2.2rem 2rem;
+    color: #eaffff;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    animation: holoFloat 3.5s ease-in-out infinite;
+    box-shadow: 0 0 32px 6px rgba(0,255,255,0.08);
+    min-width: 320px;
+    max-width: 480px;
+    text-align: left;
+  }
+  .inicio-title {
+    font-family: 'StarTrekFuture', 'Zschusch', 'Boogaloo', cursive;
+    font-size: 1.9rem;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-align: center;
+    width: 100%;
+  }
+  .inicio-image-box {
+    background: rgba(20, 20, 30, 0.82);
+    min-width: 220px;
+    min-height: 220px;
+    max-width: 340px;
+    max-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 32px 6px rgba(0,255,255,0.08);
+    overflow: hidden;
+  }
+  .inicio-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 1rem;
+    box-shadow: 0 0 24px #ffd05844;
+  }
+  @keyframes titleGlow {
+    0% {
+      /* text-shadow eliminado */
+    }
+    100% {
+      /* text-shadow eliminado */
+    }
+  }
+  @keyframes holoFloat {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-3px) scale(1.01);
+    }
+  }
+  .background-video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .background-video {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+  }
+  .background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .retro-parrafo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.85rem;
+    color: #ffe7a0;
+    letter-spacing: 1px;
+    line-height: 1.7;
+    margin-top: 1.2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 1px 0 #b07d2c, 0 2px 4px #00000044;
+  }
+  .carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto 2rem auto;
+    overflow: hidden;
+    min-height: 32px;
+    padding: 8px 0.6rem 0 0.6rem;
+  }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+    gap: 1.2rem;
+  }
+  .carousel-card {
+    min-width: calc(100% - 1.2rem);
+    box-sizing: border-box;
+    background: linear-gradient(135deg, rgba(40,255,255,0.18) 0%, rgba(0,255,255,0.12) 100%), rgba(20, 20, 30, 0.82);
+    border: 4px solid #FFD058;
+    border-radius: 1.2rem;
+    color: #eaffff;
+    padding: 0.05rem 0.7rem;
+    min-height: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    opacity: 0.97;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    animation: holoFloat 3.5s ease-in-out infinite;
+    margin-bottom: 1.2rem;
+  }
+  .carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .carousel-btn {
+    background: #C6953F;
+    color: #fffbe0;
+    border: none;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px 0 rgba(255, 208, 88, 0.12);
+    padding: 0;
+  }
+  .carousel-btn svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    display: block;
+    filter: drop-shadow(0 0 4px #ffd058cc);
+  }
+  .carousel-btn:hover {
+    background: #ffd058;
+    box-shadow: 0 4px 24px 0 #ffd05899;
+    transform: scale(1.12) rotate(-8deg);
+  }
+  .carousel-btn:active {
+    transform: scale(0.95) rotate(8deg);
+  }
+  .intro-box,
+  .rules-box {
+    font-size: 0.5rem !important;
+  }
+  .proximamente-title {
+    font-family: 'StarTrekFuture', 'Zschusch', 'Boogaloo', cursive;
+    font-size: 3.5rem;
+    color: #ffd058;
+    text-align: center;
+    margin-bottom: 2rem;
+    margin-top: 2.5rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(255, 208, 88, 0.6);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+    width: 100%;
+    display: block;
+  }
+  .inicio-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .hidden {
+    display: none !important;
+  }
+  .proceso-seccion {
+    margin-top: 1rem;
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .proceso-titulo {
+    font-family: 'StarTrekFuture', 'Zschusch', 'Boogaloo', cursive;
+    font-size: 3.2rem;
+    color: #ffd058;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px rgba(255, 208, 88, 0.6);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+  }
+  .proceso-contenido {
+    background: linear-gradient(135deg, rgba(40,255,255,0.18) 0%, rgba(0,255,255,0.12) 100%), rgba(20, 20, 30, 0.82);
+    border-radius: 1.2rem;
+    padding: 2.2rem 2rem;
+    color: #eaffff;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    animation: holoFloat 3.5s ease-in-out infinite;
+    box-shadow: 0 0 32px 6px rgba(0,255,255,0.08);
+    text-align: center;
+    border: 2px solid #FFD058;
+  }
+  .proceso-texto {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.85rem;
+    color: #ffe7a0;
+    letter-spacing: 1px;
+    line-height: 1.7;
+    margin: 0;
+    text-shadow: 0 1px 0 #b07d2c, 0 2px 4px #00000044;
+  }
+  .seccion-contenido {
+    margin-top: 3rem;
+    width: 100%;
+  }
+  .subtitulo {
+    font-family: 'StarTrekFuture', 'Zschusch', 'Boogaloo', cursive;
+    font-size: 2.2rem;
+    color: #ffd058;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(255, 208, 88, 0.6);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+  }
+  .par-cuadros {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .par-cuadros.reverse {
+    flex-direction: row-reverse;
+  }
+  .cuadro-imagen {
+    flex: 1;
+    min-height: 200px;
+    background: linear-gradient(135deg, rgba(40,255,255,0.18) 0%, rgba(0,255,255,0.12) 100%), rgba(20, 20, 30, 0.82);
+    border: 2px solid #FFD058;
+    border-radius: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: holoFloat 3.5s ease-in-out infinite;
+    box-shadow: 0 0 32px 6px rgba(0,255,255,0.08);
+  }
+  .cuadro-texto {
+    flex: 1;
+    background: linear-gradient(135deg, rgba(40,255,255,0.18) 0%, rgba(0,255,255,0.12) 100%), rgba(20, 20, 30, 0.82);
+    border: 2px solid #FFD058;
+    border-radius: 1.2rem;
+    padding: 1.5rem;
+    color: #eaffff;
+    animation: holoFloat 3.5s ease-in-out infinite;
+    box-shadow: 0 0 32px 6px rgba(0,255,255,0.08);
+  }
+  .placeholder-imagen {
+    color: #ffd058;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .cuadro-texto p {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    color: #ffe7a0;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    margin: 0;
+    text-shadow: 0 1px 0 #b07d2c, 0 2px 4px #00000044;
+  }
+  @media (max-width: 768px) {
+    .par-cuadros {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .par-cuadros.reverse {
+      flex-direction: column;
+    }
+    .cuadro-imagen,
+    .cuadro-texto {
+      min-height: 150px;
+    }
+  }
+  .flecha-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+  }
+  .flecha-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.3s, filter 0.3s;
+    border-radius: 50%;
+    padding: 0.5rem;
+    animation: flechaBounce 2s infinite;
+  }
+  .flecha-btn:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px #ffd058);
+  }
+  .flecha-btn:active {
+    transform: scale(0.95);
+  }
+  @keyframes flechaBounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
+</style> 

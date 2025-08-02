@@ -1,0 +1,41 @@
+<form id="registroForm">
+  <label>Nombre:</label>
+  <input type="text" name="nombre" required>
+  <label>Email:</label>
+  <input type="email" name="email" required>
+  <label>Contraseña:</label>
+  <input type="password" name="password" required>
+  <label>Rol:</label>
+  <select name="rol">
+    <option value="usuario">Usuario</option>
+    <option value="admin">Admin</option>
+  </select>
+  <label>Código admin (solo si eliges admin):</label>
+  <input type="text" name="adminCode">
+  <button type="submit">Registrarse</button>
+</form>
+
+<script>
+document.getElementById('registroForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    nombre: form.nombre.value,
+    email: form.email.value,
+    password: form.password.value,
+    rol: form.rol.value,
+    adminCode: form.adminCode.value
+  };
+  const res = await fetch('http://localhost:3000/registro', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  if (res.ok) {
+    alert('Usuario registrado correctamente');
+  } else {
+    alert('Error: ' + (result.error || 'No se pudo registrar'));
+  }
+});
+</script>

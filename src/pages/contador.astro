@@ -1,0 +1,288 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<Layout>
+  <div class="background-video-container">
+    <video autoplay loop muted playsinline class="background-video">
+      <source src="/src/assets/The_Cygnus.mp4" type="video/mp4" />
+      Tu navegador no soporta el video.
+    </video>
+    <div class="background-overlay"></div>
+  </div>
+  <main>
+    <div class="contador-container">
+      <h1 class="contador-titulo">Cuenta Regresiva</h1>
+      <p class="contador-subtitulo">El lanzamiento se acerca...</p>
+      
+      <div class="contador-grid">
+        <div class="contador-item">
+          <div class="contador-numero" id="dias">00</div>
+          <div class="contador-etiqueta">Días</div>
+        </div>
+        <div class="contador-item">
+          <div class="contador-numero" id="horas">00</div>
+          <div class="contador-etiqueta">Horas</div>
+        </div>
+        <div class="contador-item">
+          <div class="contador-numero" id="minutos">00</div>
+          <div class="contador-etiqueta">Minutos</div>
+        </div>
+        <div class="contador-item">
+          <div class="contador-numero" id="segundos">00</div>
+          <div class="contador-etiqueta">Segundos</div>
+        </div>
+      </div>
+      
+      <div class="contador-mensaje">
+        <p>¡Prepárate para la aventura más épica del universo!</p>
+      </div>
+      <a href="/inicio" class="volver-btn">Volver</a>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  // Fecha objetivo (puedes cambiar esta fecha)
+  const fechaObjetivo = new Date('2025-08-09T00:00:00').getTime();
+  
+  function actualizarContador() {
+    const ahora = new Date().getTime();
+    const diferencia = fechaObjetivo - ahora;
+    
+    if (diferencia > 0) {
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+      
+      document.getElementById('dias').textContent = dias.toString().padStart(2, '0');
+      document.getElementById('horas').textContent = horas.toString().padStart(2, '0');
+      document.getElementById('minutos').textContent = minutos.toString().padStart(2, '0');
+      document.getElementById('segundos').textContent = segundos.toString().padStart(2, '0');
+    } else {
+      // Tiempo agotado
+      document.getElementById('dias').textContent = '00';
+      document.getElementById('horas').textContent = '00';
+      document.getElementById('minutos').textContent = '00';
+      document.getElementById('segundos').textContent = '00';
+    }
+  }
+  
+  // Actualizar cada segundo
+  setInterval(actualizarContador, 1000);
+  actualizarContador(); // Ejecutar inmediatamente
+</script>
+
+<style>
+  @font-face {
+    font-family: 'Zschusch';
+    src: url('/tipografía/Zschusch.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'StarTrekFuture';
+    src: url('/tipografía/Star Trek_future.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    padding: 0;
+    margin: 0;
+  }
+  .contador-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  
+  .contador-titulo {
+    font-family: 'StarTrekFuture', 'Zschusch', 'Boogaloo', cursive;
+    font-size: 3.5rem;
+    color: #ffd058;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(255, 208, 88, 0.6);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+  }
+  
+  .contador-subtitulo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    color: #ffe7a0;
+    margin-bottom: 3rem;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 0 #b07d2c, 0 2px 4px #00000044;
+  }
+  
+  .contador-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+  }
+  
+  .contador-item {
+    background: linear-gradient(135deg, rgba(40,255,255,0.18) 0%, rgba(0,255,255,0.12) 100%), rgba(20, 20, 30, 0.82);
+    border: 3px solid #FFD058;
+    border-radius: 1.2rem;
+    padding: 2rem 1rem;
+    animation: holoFloat 3.5s ease-in-out infinite;
+    box-shadow: 0 0 32px 6px rgba(0,255,255,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .contador-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 48px 12px rgba(0,255,255,0.15);
+  }
+  
+  .contador-numero {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 2.5rem;
+    color: #ffd058;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(255, 208, 88, 0.8);
+    animation: numberPulse 1s ease-in-out infinite alternate;
+  }
+  
+  .contador-etiqueta {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    color: #ffe7a0;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 0 #b07d2c, 0 2px 4px #00000044;
+  }
+  
+  .contador-mensaje {
+    background: linear-gradient(135deg, rgba(40,255,255,0.18) 0%, rgba(0,255,255,0.12) 100%), rgba(20, 20, 30, 0.82);
+    border: 2px solid #FFD058;
+    border-radius: 1.2rem;
+    padding: 2rem;
+    max-width: 600px;
+    animation: holoFloat 3.5s ease-in-out infinite;
+    box-shadow: 0 0 32px 6px rgba(0,255,255,0.08);
+  }
+  
+  .contador-mensaje p {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.9rem;
+    color: #ffe7a0;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    margin: 0;
+    text-shadow: 0 1px 0 #b07d2c, 0 2px 4px #00000044;
+  }
+  
+  .background-video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+  }
+  
+  .background-video {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+  }
+  
+  .background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+  }
+  
+  @keyframes titleGlow {
+    0% {
+      text-shadow: 0 0 15px rgba(255, 208, 88, 0.6);
+    }
+    100% {
+      text-shadow: 0 0 25px rgba(255, 208, 88, 0.8);
+    }
+  }
+  
+  @keyframes holoFloat {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-3px) scale(1.01);
+    }
+  }
+  
+  @keyframes numberPulse {
+    0% {
+      text-shadow: 0 0 10px rgba(255, 208, 88, 0.8);
+    }
+    100% {
+      text-shadow: 0 0 20px rgba(255, 208, 88, 1);
+    }
+  }
+  
+  .volver-btn {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 0.9rem 2.2rem;
+    font-size: 1.2rem;
+    font-family: 'Press Start 2P', monospace;
+    color: #222;
+    background: linear-gradient(90deg, #ffd058 60%, #ffe7a0 100%);
+    border: none;
+    border-radius: 1.2rem;
+    box-shadow: 0 2px 16px 0 rgba(255, 208, 88, 0.18);
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.18s;
+    text-shadow: 0 1px 0 #b07d2c, 0 2px 4px #00000044;
+  }
+  .volver-btn:hover {
+    background: linear-gradient(90deg, #ffe7a0 60%, #ffd058 100%);
+    color: #000;
+    transform: scale(1.07) rotate(-2deg);
+    box-shadow: 0 4px 24px 0 #ffd05899;
+  }
+  
+  @media (max-width: 768px) {
+    .contador-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    
+    .contador-titulo {
+      font-size: 2.5rem;
+    }
+    
+    .contador-numero {
+      font-size: 1.8rem;
+    }
+  }
+</style>
+
+<style>
+:global(body) {
+  overflow: hidden;
+}
+</style> 

@@ -1,0 +1,183 @@
+---
+---
+
+<div class="contacto-gradient-bg"></div>
+<main class="contacto-main">
+  <h1 class="contacto-titulo">¡Envíanos un mensaje!</h1>
+  <form class="contacto-form" name="contacto" method="POST" data-netlify="true">
+    <input type="hidden" name="form-name" value="contacto" />
+    <div class="form-group">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" required />
+    </div>
+    <div class="form-group">
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" name="email" required />
+    </div>
+    <div class="form-group">
+      <label for="asunto">Asunto</label>
+      <input type="text" id="asunto" name="asunto" required />
+    </div>
+    <div class="form-group">
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+    </div>
+    <button type="submit" class="contacto-btn">Enviar</button>
+  </form>
+</main>
+
+<div id="mensaje-exito" class="mensaje-exito" style="display:none;">
+  ¡Mensaje enviado con éxito!
+</div>
+
+<style>
+.contacto-gradient-bg {
+  height: 100%;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background: url('/jackpot.png') center center / cover no-repeat;
+}
+.contacto-gradient-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+  pointer-events: none;
+}
+.contacto-main {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 20, 30, 0.92);
+  padding: 0;
+  margin: 0;
+}
+.contacto-titulo {
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 2.5rem;
+  color: #ffd058;
+  margin-bottom: 2.5rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(255, 208, 88, 0.6);
+  text-align: center;
+}
+.contacto-form {
+  background: rgba(17, 25, 40, 0.61);
+  border-radius: 1.2rem;
+  box-shadow: 0 0 32px 6px rgba(255, 208, 88, 0.18);
+  padding: 1.2rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(3px) saturate(180%);
+  -webkit-backdrop-filter: blur(3px) saturate(180%);
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+label {
+  color: #ffd058;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+  align-self: flex-start;
+}
+input, textarea {
+  padding: 0.7rem 1rem;
+  border-radius: 0.7rem;
+  border: 1.5px solid #ffd058;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+input:focus, textarea:focus {
+  border: 1.5px solid #ffe7a0;
+  box-shadow: 0 0 8px #ffd05888;
+}
+.contacto-btn {
+  margin-top: 1.2rem;
+  padding: 0.9rem 2.2rem;
+  font-size: 1.1rem;
+  font-family: 'Press Start 2P', monospace;
+  color: #222;
+  background: linear-gradient(90deg, #ffd058 60%, #ffe7a0 100%);
+  border: none;
+  border-radius: 1.2rem;
+  box-shadow: 0 2px 16px 0 rgba(255, 208, 88, 0.18);
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.18s;
+  text-shadow: 0 1px 0 #b07d2c, 0 2px 4px #00000044;
+}
+.contacto-btn:hover {
+  background: linear-gradient(90deg, #ffe7a0 60%, #ffd058 100%);
+  color: #000;
+  transform: scale(1.07) rotate(-2deg);
+  box-shadow: 0 4px 24px 0 #ffd05899;
+}
+:global(body) {
+  overflow: hidden;
+}
+.mensaje-exito {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(17, 25, 40, 0.95);
+  color: #ffd058;
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 2rem;
+  padding: 2rem 3rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 0 32px 6px rgba(255, 208, 88, 0.18);
+  z-index: 9999;
+  text-align: center;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px rgba(255, 208, 88, 0.6);
+  animation: fadeInScale 0.5s;
+}
+@keyframes fadeInScale {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.contacto-form');
+    const mensaje = document.getElementById('mensaje-exito');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (mensaje) mensaje.style.display = 'block';
+        setTimeout(() => {
+          window.location.href = '/inicio';
+        }, 2000);
+      });
+    }
+  });
+</script> 

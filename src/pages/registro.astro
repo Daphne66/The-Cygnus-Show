@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<Layout>
+  <Navbar />
+  <div class="registro-container">
+    <h1>Registro de Administrador</h1>
+    <form id="registroForm">
+      <label>Nombre:</label>
+      <input type="text" name="nombre" required>
+      <label>Email:</label>
+      <input type="email" name="email" required>
+      <label>Contraseña:</label>
+      <input type="password" name="password" required>
+      <label>Confirmar Contraseña:</label>
+      <input type="password" name="confirmPassword" required>
+      <label>Código de Administrador:</label>
+      <input type="text" name="adminCode" required>
+      <div id="error-message" class="error-message"></div>
+      <button type="submit" id="submit-btn">Registrarse</button>
+      <p class="login-link">¿Ya tienes una cuenta? <a href="/admin">Iniciar sesión</a></p>
+    </form>
+  </div>
+</Layout>
+
+<style>
+  .registro-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background-color: #0a0a1e;
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #ffc107;
+    text-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    background: rgba(34, 34, 34, 0.8);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  label {
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+
+  input {
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #fff;
+    transition: all 0.3s ease;
+  }
+
+  input:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+    outline: none;
+  }
+
+  button {
+    background: #ffc107;
+    color: #222;
+    font-weight: bold;
+    margin-top: 1.5rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #ffca2c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  .error-message {
+    color: #ff4d4d;
+    margin-top: 1rem;
+    text-align: center;
+    display: none;
+  }
+
+  .login-link {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .login-link a {
+    color: #ffc107;
+    text-decoration: none;
+  }
+
+  .login-link a:hover {
+    text-decoration: underline;
+  }
+
+  button.loading {
+    background-color: #777;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('registroForm') as HTMLFormElement;
+  const errorMessage = document.getElementById('error-message') as HTMLDivElement;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+
+  if (form) {
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      // Validar que las contraseñas coincidan
+      const password = (form.elements.namedItem('password') as HTMLInputElement).value;
+      const confirmPassword = (form.elements.namedItem('confirmPassword') as HTMLInputElement).value;
+      
+      if (password !== confirmPassword) {
+        showError('Las contraseñas no coinciden');
+        return;
+      }
+      
+      // Mostrar estado de carga
+      submitBtn.textContent = 'Registrando...';
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+      errorMessage.style.display = 'none';
+      
+      const data = {
+        nombre: (form.elements.namedItem('nombre') as HTMLInputElement).value,
+        email: (form.elements.namedItem('email') as HTMLInputElement).value,
+        password: password,
+        rol: 'admin', // Siempre será admin en esta página
+        adminCode: (form.elements.namedItem('adminCode') as HTMLInputElement).value
+      };
+      
+      try {
+        // En un entorno real, esto sería una llamada a la API
+        // Para propósitos de demostración, simulamos una respuesta exitosa
+        setTimeout(() => {
+          // Simulación de registro exitoso
+          if (data.adminCode === 'ADMIN123') { // Código de ejemplo
+            // Redirigir al login
+            window.location.href = '/admin';
+          } else {
+            showError('Código de administrador inválido');
+            resetButton();
+          }
+        }, 1500);
+      } catch (error) {
+        showError('Error al registrar: ' + (error instanceof Error ? error.message : 'Error desconocido'));
+        resetButton();
+      }
+    });
+  }
+
+  function showError(message: string) {
+    if (errorMessage) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+    }
+  }
+
+  function resetButton() {
+    if (submitBtn) {
+      submitBtn.textContent = 'Registrarse';
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+    }
+  }
+</script>
